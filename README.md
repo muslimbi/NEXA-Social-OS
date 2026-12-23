@@ -2,57 +2,56 @@
 
 A category-driven social network with user-controlled feeds and a responsible creator economy.
 
-This repository contains the first runnable foundation: a Next.js social-feed prototype, a FastAPI API, PostgreSQL/Redis development services, product/architecture documentation, and an internal-credit ledger foundation.
+## v0.2 — Social MVP
 
-## Current status
+Adds email/username registration, JWT login, authenticated profile read/update, follow/unfollow, public category-filtered feed, authenticated Following feed, post creation, comments, reactions and an empty NXT wallet provisioned at registration.
 
-This is an early MVP scaffold, not a production-ready social network. The frontend currently uses local demo data. The API supports basic public-feed reads, post creation (with a supplied author ID), health checks and wallet reads. Authentication, authorization, real media storage, real-time messaging, moderation workflows, payment processing and reward issuance are not implemented yet.
+The frontend remains a UI prototype using local demo content. The API is an MVP foundation, not a production-ready social network.
 
-## Quick start with Docker
+## Quick start
 
-    cp .env.example .env
-    docker compose up --build
+1. Copy .env.example to .env.
+2. Set JWT_SECRET to a long random secret before exposing the API.
+3. Run: docker compose up --build
 
 - Web: http://localhost:3000
+- API: http://localhost:8000
 - API docs: http://localhost:8000/docs
 - Health: http://localhost:8000/health
 
-## Local development
+The API creates missing tables on startup in development mode. Existing v0.1 databases must apply docs/UPGRADE_V0.2.md first.
 
-API:
+## Authentication example
 
-    python -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    uvicorn backend.app.main:app --reload
+Register:
+curl -X POST http://localhost:8000/api/v1/auth/register -H "Content-Type: application/json" -d '{"username":"demo_user","email":"demo@example.com","password":"change-this-password","display_name":"Demo User"}'
 
-Web:
+Login:
+curl -X POST http://localhost:8000/api/v1/auth/login -H "Content-Type: application/json" -d '{"email":"demo@example.com","password":"change-this-password"}'
 
-    cd frontend
-    npm install
-    npm run dev
+Use the returned access_token as Authorization: Bearer <token> for protected endpoints.
 
-## Project layout
+## Key endpoints
 
-- backend/ — FastAPI API, SQLAlchemy models and ledger primitives
-- frontend/ — Next.js responsive social-feed prototype
-- docs/ — PRD, architecture, roadmap and token-economy rules
+| Method | Endpoint | Auth |
+|---|---|---|
+| POST | /api/v1/auth/register | No |
+| POST | /api/v1/auth/login | No |
+| GET/PATCH | /api/v1/users/me | Yes |
+| POST/DELETE | /api/v1/users/{user_id}/follow | Yes |
+| GET | /api/v1/feed?category=Technology | No |
+| GET | /api/v1/feed/following | Yes |
+| POST | /api/v1/posts | Yes |
+| GET/POST | /api/v1/posts/{post_id}/comments | GET public, POST yes |
+| PUT/DELETE | /api/v1/posts/{post_id}/reaction | Yes |
+| GET | /api/v1/wallet/me | Yes |
 
-## Economy safeguards
+## NXT safeguards
 
-- NXT is an internal utility-credit prototype, not a cryptocurrency.
-- No cash-out, public exchange, peer-to-peer trading or blockchain is enabled.
-- Raw likes/follows/views do not automatically earn spendable credits.
-- Ledger changes must be server-side, atomic, idempotent and auditable.
-- Future redeemable or transferable value requires jurisdiction-specific legal and compliance review.
+NXT is an internal utility-credit prototype, not cryptocurrency or cash. v0.2 creates an empty wallet only. It does not issue rewards, allow transfers, cash-out, trading or purchases. Raw likes, follows and views do not automatically create spendable rewards.
 
-## Next priorities
+## Production gaps
 
-1. Add Alembic migrations, auth and authorization.
-2. Connect the web app to the API and replace demo data.
-3. Add category preferences and Following/Latest/For You feed semantics.
-4. Add comments, reactions, follows, reports and moderation.
-5. Implement reward policy, pending rewards, fraud controls and ledger tests.
-6. Add media storage and background processing.
+Before public launch: add Alembic migrations, refresh-token rotation and revocation, email verification/password reset, rate limiting, account-abuse controls, post ownership edit/delete, block/mute/report moderation, privacy settings, API tests, frontend API integration, media storage and monitoring. Configure HTTPS, secrets, trusted CORS origins and production migrations.
 
-See docs/ROADMAP.md, docs/ARCHITECTURE.md, docs/PRODUCT_REQUIREMENTS.md and docs/TOKEN_ECONOMY.md.
+See docs/ROADMAP.md, docs/ARCHITECTURE.md, docs/PRODUCT_REQUIREMENTS.md, docs/TOKEN_ECONOMY.md and docs/UPGRADE_V0.2.md.

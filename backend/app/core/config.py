@@ -6,6 +6,9 @@ class Settings(BaseSettings):
     api_v1_prefix: str = "/api/v1"
     database_url: str = "sqlite+aiosqlite:///./nexa.db"
     cors_origins: str = "http://localhost:3000"
+    jwt_secret: str = "CHANGE_ME_TO_A_LONG_RANDOM_SECRET_BEFORE_DEPLOY"
+    jwt_algorithm: str = "HS256"
+    access_token_minutes: int = 60
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property

@@ -1,36 +1,41 @@
 # Roadmap
 
-## Milestone 0 — Foundation
-- [x] Initial repository and architecture documentation.
-- [x] Next.js feed prototype and FastAPI API skeleton.
-- [x] PostgreSQL + Redis local compose.
-- [x] Starter post feed API and wallet read model.
-- [ ] Alembic migrations and automated CI.
+## v0.1 — Foundation
+- [x] Repository, product requirements and architecture.
+- [x] Next.js feed prototype and FastAPI skeleton.
+- [x] PostgreSQL/Redis Docker Compose.
+- [x] Starter public feed and wallet read model.
 
-## Milestone 1 — Social MVP
-- [ ] Authentication, profiles and sessions.
-- [ ] Follow/friend graph and privacy controls.
-- [ ] Create/edit/delete posts, media metadata, comments and reactions.
-- [ ] Category preferences and Following/Latest/For You feeds.
-- [ ] Report, block, mute and moderation queue.
+## v0.2 — Social API MVP
+- [x] Registration and JWT login.
+- [x] Authenticated profile read/update.
+- [x] Follow/unfollow.
+- [x] Category-filtered public feed and Following feed.
+- [x] Authenticated post creation, comments and reactions.
+- [x] Empty NXT wallet at registration.
+- [ ] Alembic migration history and automated API tests.
+- [ ] Frontend integration with authenticated API.
 
-## Milestone 2 — Creator economy
-- [ ] Admin-configurable reward policy and daily caps.
-- [ ] Pending reward review, fraud signals and audit logs.
+## v0.3 — Trust, safety & usable product
+- [ ] Email verification, password reset, refresh-token rotation and rate limiting.
+- [ ] Edit/delete own posts; block, mute, report and moderation queue.
+- [ ] Category preferences, For You ranking and notifications.
+- [ ] API integration and PostgreSQL concurrency tests.
+- [ ] Real frontend login, profile, feed, composer and interaction flows.
+
+## v0.4 — Creator economy
+- [ ] Admin-configurable reward rules, pending credits and daily caps.
+- [ ] Fraud signals, moderation-gated rewards and ledger audit tooling.
 - [ ] Tips, gifts, paid content and creator analytics.
-- [ ] Double-entry ledger integration tests.
+- [ ] Ledger idempotency, balance and concurrent-spend tests.
 
-## Milestone 3 — Content & community
-- [ ] Stories, reels, long video, channels and live streaming.
-- [ ] Pages, communities, events and search.
-- [ ] Media storage, transcoding and CDN.
+## v0.5 — Media & community
+- [ ] Stories, short/long video, channels and live streaming.
+- [ ] Pages, groups, events, search and recommendations.
+- [ ] Object storage, transcoding, CDN and background jobs.
 
-## Milestone 4 — Business & AI
-- [ ] Ads, boosts, marketplace, jobs and business pages.
-- [ ] AI classification, translation, summarization and moderation.
-- [ ] Explainable recommendations and semantic search.
-
-## Milestone 5 — Scale & compliance
-- [ ] Observability, load testing and service extraction.
-- [ ] Security review, privacy workflows and data export.
-- [ ] Jurisdiction-specific legal review before cash-out, token trading or blockchain.
+## v1.0 — Scale & compliance
+- [ ] Ads, boosts, marketplace and business pages.
+- [ ] AI-assisted translation, classification and moderation.
+- [ ] Observability, load tests, privacy export/deletion and security review.
+- [ ] Legal review before cash-out, token transfer or blockchain.
